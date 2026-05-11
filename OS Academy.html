@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/TECH-CUE/Desktop/claude%20prompt/os-academy.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#070c18;--surface:#0f1629;--surface2:#162038;--border:#1c2c48;
+  --accent:#4f8ef7;--accent2:#38bdf8;--accent3:#818cf8;
+  --text:#e8edf8;--muted:#5a7099;--muted2:#8097b8;
+  --success:#34d399;--warning:#fbbf24;--danger:#f87171;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --glow:rgba(79,142,247,0.15);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* NAV */
+nav{background:rgba(7,12,24,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--text);text-decoration:none}
+.nav-logo .logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.nav-logo .logo-text{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2px}
+.nav-link{padding:7px 15px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted2);border:none;background:none;font-family:var(--font);transition:all .2s;position:relative}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active{color:var(--accent);background:rgba(79,142,247,0.1)}
+.nav-link.active::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--accent);border-radius:1px 1px 0 0}
+.nav-right{display:flex;align-items:center;gap:10px}
+.user-badge{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;background:var(--surface);border-radius:20px;border:1px solid var(--border);font-size:13px;color:var(--muted2)}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.btn-logout{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:var(--font);transition:all .2s}
+.btn-logout:hover{color:var(--danger);border-color:rgba(248,113,113,0.4)}
+
+/* AUTH */
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.auth-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% -5%,rgba(79,142,247,0.2),transparent),radial-gradient(ellipse 50% 40% at 85% 90%,rgba(56,189,248,0.12),transparent),radial-gradient(ellipse 40% 30% at 10% 80%,rgba(129,140,248,0.1),transparent)}
+.auth-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:50px 50px;opacity:0.3}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;width:420px;position:relative;z-index:1;box-shadow:0 0 60px rgba(79,142,247,0.08)}
+.auth-header{text-align:center;margin-bottom:32px}
+.auth-logo{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px}
+.auth-header h1{font-size:24px;font-weight:700;margin-bottom:6px}
+.auth-header p{color:var(--muted2);font-size:14px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--muted2);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.form-input{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;font-family:var(--font);outline:none;transition:all .2s}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,0.12)}
+.form-input::placeholder{color:var(--muted)}
+.btn-primary{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .2s;margin-top:8px}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px)}
+.auth-switch{text-align:center;margin-top:20px;font-size:14px;color:var(--muted2)}
+.auth-switch a{color:var(--accent);cursor:pointer;text-decoration:none;font-weight:500}
+.error-msg{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);color:var(--danger);padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px}
+.success-msg{background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.25);color:var(--success);padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px}
+
+/* HOME */
+.hero{padding:72px 4rem 56px;max-width:1120px;margin:0 auto;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);border-radius:999px;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:24px;letter-spacing:.3px}
+.hero h1{font-size:56px;font-weight:700;line-height:1.1;margin-bottom:20px;letter-spacing:-1.5px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:var(--muted2);max-width:520px;margin:0 auto 36px;line-height:1.7;font-weight:300}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-hero{padding:13px 28px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .2s;border:none}
+.btn-hero.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 20px rgba(79,142,247,0.3)}
+.btn-hero.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-hero:hover{transform:translateY(-2px)}
+.btn-hero.primary:hover{box-shadow:0 8px 28px rgba(79,142,247,0.4)}
+
+/* STATS */
+.stats-row{display:flex;gap:20px;justify-content:center;padding:0 4rem 48px;flex-wrap:wrap;max-width:1120px;margin:0 auto}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 28px;text-align:center;flex:1;min-width:140px;position:relative;overflow:hidden;transition:all .2s}
+.stat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(79,142,247,0.05),transparent);opacity:0;transition:.2s}
+.stat-card:hover{border-color:rgba(79,142,247,0.3);transform:translateY(-2px)}
+.stat-card:hover::before{opacity:1}
+.stat-num{font-size:30px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:13px;color:var(--muted2);margin-top:4px;font-weight:500}
+
+/* TOPICS TABS */
+.topics-section{padding:0 4rem 64px;max-width:1120px;margin:0 auto}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.section-title{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.topic-tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);padding:4px;border-radius:12px}
+.topic-tab-btn{padding:7px 16px;border-radius:8px;border:none;background:none;color:var(--muted2);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all .2s;white-space:nowrap}
+.topic-tab-btn.active{background:var(--accent);color:#fff}
+.topic-tab-btn:hover:not(.active){color:var(--text);background:var(--surface2)}
+.topic-panels{position:relative}
+.topic-panel{display:none}
+.topic-panel.active{display:block}
+.topic-detail{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.topic-detail-left .topic-big-icon{font-size:52px;margin-bottom:16px}
+.topic-detail-left h2{font-size:22px;font-weight:700;margin-bottom:10px;letter-spacing:-.3px}
+.topic-detail-left p{font-size:14px;color:var(--muted2);line-height:1.7;margin-bottom:20px}
+.topic-concepts{display:flex;flex-wrap:wrap;gap:8px}
+.concept-tag{padding:5px 12px;background:rgba(79,142,247,0.08);border:1px solid rgba(79,142,247,0.18);border-radius:20px;font-size:12px;color:var(--accent);font-weight:500}
+.topic-detail-right{display:flex;flex-direction:column;gap:12px}
+.topic-detail-right h3{font-size:14px;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.subtopic-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px}
+.subtopic-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));flex-shrink:0;margin-top:5px}
+.subtopic-item h4{font-size:14px;font-weight:600;margin-bottom:3px}
+.subtopic-item p{font-size:12px;color:var(--muted2);line-height:1.5}
+.topic-difficulty{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:16px}
+.diff-beginner{background:rgba(52,211,153,0.1);color:var(--success);border:1px solid rgba(52,211,153,0.2)}
+.diff-core{background:rgba(79,142,247,0.1);color:var(--accent);border:1px solid rgba(79,142,247,0.2)}
+.diff-advanced{background:rgba(251,191,36,0.1);color:var(--warning);border:1px solid rgba(251,191,36,0.2)}
+
+/* COURSES */
+.page-content{padding:40px 4rem;max-width:1120px;margin:0 auto}
+.page-header{margin-bottom:28px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-header-left h1{font-size:28px;font-weight:700;margin-bottom:6px;letter-spacing:-.3px}
+.page-header-left p{color:var(--muted2);font-size:14px}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:32px}
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .25s;cursor:pointer;position:relative}
+.course-card:hover{border-color:rgba(79,142,247,0.4);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.video-thumb{height:155px;background:var(--surface2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.thumb-emoji{font-size:54px;opacity:.18}
+.play-circle{position:absolute;width:48px;height:48px;background:rgba(79,142,247,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s;backdrop-filter:blur(4px)}
+.course-card:hover .play-circle{transform:scale(1.12)}
+.play-circle::after{content:'';border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.custom-badge-wrap{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px}
+.custom-vid-badge{padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;background:rgba(129,140,248,0.9);color:#fff;letter-spacing:.5px;backdrop-filter:blur(4px)}
+.course-body{padding:18px}
+.course-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;margin-bottom:10px}
+.badge-blue{background:rgba(79,142,247,0.12);color:var(--accent);border:1px solid rgba(79,142,247,0.2)}
+.badge-green{background:rgba(52,211,153,0.1);color:var(--success);border:1px solid rgba(52,211,153,0.2)}
+.badge-amber{background:rgba(251,191,36,0.1);color:var(--warning);border:1px solid rgba(251,191,36,0.2)}
+.badge-purple{background:rgba(129,140,248,0.12);color:var(--accent3);border:1px solid rgba(129,140,248,0.2)}
+.course-body h3{font-size:14px;font-weight:600;margin-bottom:5px;line-height:1.4}
+.course-body p{font-size:12px;color:var(--muted2);margin-bottom:12px;line-height:1.5}
+.course-meta{display:flex;gap:14px;font-size:11px;color:var(--muted);align-items:center}
+.delete-course-btn{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:6px;border:none;background:rgba(248,113,113,0.15);color:var(--danger);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:5}
+.course-card:hover .delete-course-btn{opacity:1}
+
+/* ADD COURSE PANEL */
+.add-course-panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:28px}
+.add-course-panel h3{font-size:16px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.add-course-panel h3::before{content:'';width:4px;height:18px;background:linear-gradient(var(--accent),var(--accent2));border-radius:2px;display:block}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.panel-toggle{display:flex;align-items:center;gap:10px;padding:11px 16px;background:rgba(79,142,247,0.08);border:1px dashed rgba(79,142,247,0.25);border-radius:12px;cursor:pointer;color:var(--accent);font-size:14px;font-weight:500;font-family:var(--font);transition:all .2s;width:100%;margin-bottom:28px}
+.panel-toggle:hover{background:rgba(79,142,247,0.14)}
+.panel-toggle .plus{width:26px;height:26px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;font-weight:300}
+.btn-add{padding:11px 24px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .2s;margin-top:8px}
+.btn-add:hover{opacity:.88;transform:translateY(-1px)}
+.input-hint{font-size:11px;color:var(--muted);margin-top:5px}
+
+/* MODAL */
+.video-modal{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;width:100%;max-width:780px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.6)}
+.modal-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.modal-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--surface2);color:var(--muted2);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.modal-close:hover{color:var(--text);background:var(--border)}
+.video-frame{width:100%;aspect-ratio:16/9;border:none;background:#000}
+
+/* QUIZ */
+.quiz-tabs{display:flex;gap:6px;margin-bottom:28px}
+.quiz-tab{padding:8px 20px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--muted2);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all .2s}
+.quiz-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.question-form{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:24px}
+.question-form h3{font-size:16px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.question-form h3::before{content:'';width:4px;height:18px;background:linear-gradient(var(--accent),var(--accent2));border-radius:2px;display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.question-list{display:flex;flex-direction:column;gap:10px}
+.q-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;transition:border-color .2s}
+.q-item:hover{border-color:rgba(79,142,247,0.25)}
+.q-item-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.q-num{font-size:11px;font-weight:700;color:var(--accent);background:rgba(79,142,247,0.1);padding:2px 8px;border-radius:5px;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.q-text{font-size:14px;font-weight:500;flex:1}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q-opt{padding:7px 12px;border-radius:8px;font-size:12px;border:1px solid var(--border);background:var(--bg);color:var(--muted2)}
+.q-opt.correct{border-color:rgba(52,211,153,0.3);color:var(--success);background:rgba(52,211,153,0.06)}
+.btn-del{padding:5px 12px;border-radius:6px;border:1px solid rgba(248,113,113,0.2);background:rgba(248,113,113,0.06);color:var(--danger);font-size:12px;cursor:pointer;font-family:var(--font);white-space:nowrap;transition:.2s}
+.btn-del:hover{background:rgba(248,113,113,0.15)}
+.take-quiz{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:32px;max-width:640px;margin:0 auto}
+.quiz-question{font-size:17px;font-weight:600;margin-bottom:22px;line-height:1.5;letter-spacing:-.2px}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.quiz-opt{padding:13px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;font-family:var(--font);cursor:pointer;text-align:left;transition:all .2s}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);background:rgba(79,142,247,0.06)}
+.quiz-opt.selected-correct{border-color:var(--success);background:rgba(52,211,153,0.08);color:var(--success)}
+.quiz-opt.selected-wrong{border-color:var(--danger);background:rgba(248,113,113,0.08);color:var(--danger)}
+.quiz-opt.reveal-correct{border-color:var(--success);color:var(--success)}
+.quiz-progress{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.prog-bar{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+.prog-text{font-size:12px;color:var(--muted2);white-space:nowrap;font-weight:500}
+.quiz-result{text-align:center;padding:16px 0}
+.result-score{font-size:60px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.btn-sm{padding:8px 20px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all .2s;margin-top:16px}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent)}
+.empty-state{text-align:center;padding:56px 24px;color:var(--muted)}
+.empty-state .big{font-size:44px;margin-bottom:12px}
+.empty-state p{line-height:1.6;font-size:14px}
+
+.hidden{display:none!important}
+select.form-input{cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" class="hidden">
+  <div class="nav-logo">
+    <div class="logo-icon">⚙</div>
+    <span class="logo-text">OS</span>Academy
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage(&#39;home&#39;,this)">Home</button>
+    <button class="nav-link" onclick="showPage(&#39;courses&#39;,this)">Courses</button>
+    <button class="nav-link" onclick="showPage(&#39;quiz&#39;,this)">Quiz</button>
+  </div>
+  <div class="nav-right">
+    <div class="user-badge">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-name-display">User</span>
+    </div>
+    <button class="btn-logout" onclick="logout()">Log out</button>
+  </div>
+</nav>
+
+<!-- LOGIN -->
+<div id="page-login" class="auth-page">
+  <div class="auth-bg"></div>
+  <div class="auth-grid"></div>
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">⚙</div>
+      <h1>Welcome back</h1>
+      <p>Sign in to continue learning</p>
+    </div>
+    <div id="login-error" class="error-msg hidden"></div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input id="login-email" class="form-input" type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input id="login-password" class="form-input" type="password" placeholder="••••••••">
+    </div>
+    <button class="btn-primary" onclick="login()">Sign In</button>
+    <div class="auth-switch">Don't have an account? <a onclick="showAuthPage(&#39;register&#39;)">Create one</a></div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="page-register" class="auth-page hidden">
+  <div class="auth-bg"></div>
+  <div class="auth-grid"></div>
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">⚙</div>
+      <h1>Create account</h1>
+      <p>Start your OS learning journey</p>
+    </div>
+    <div id="reg-error" class="error-msg hidden"></div>
+    <div id="reg-success" class="success-msg hidden"></div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input id="reg-name" class="form-input" type="text" placeholder="John Doe">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input id="reg-email" class="form-input" type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input id="reg-password" class="form-input" type="password" placeholder="Min. 6 characters">
+    </div>
+    <button class="btn-primary" onclick="register()">Create Account</button>
+    <div class="auth-switch">Already have an account? <a onclick="showAuthPage(&#39;login&#39;)">Sign in</a></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="hidden">
+  <div class="hero">
+    <div class="hero-badge">⚡ Operating Systems Mastery</div>
+    <h1>Learn the <span>OS concepts</span> that power everything</h1>
+    <p>Deep-dive into processes, memory, file systems, and the kernel — with video lessons and interactive quizzes.</p>
+    <div class="hero-btns">
+      <button class="btn-hero primary" onclick="showPage(&#39;courses&#39;,document.querySelectorAll(&#39;.nav-link&#39;)[1])">Start Learning →</button>
+      <button class="btn-hero secondary" onclick="showPage(&#39;quiz&#39;,document.querySelectorAll(&#39;.nav-link&#39;)[2])">Take a Quiz</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="stat-courses">6</div><div class="stat-label">Video Lessons</div></div>
+    <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Core Topics</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-questions">5</div><div class="stat-label">Quiz Questions</div></div>
+    <div class="stat-card"><div class="stat-num">Free</div><div class="stat-label">Always</div></div>
+  </div>
+
+  <div class="topics-section">
+    <div class="section-header">
+      <div class="section-title">Explore Topics</div>
+      <div class="topic-tabs">
+        <button class="topic-tab-btn active" onclick="switchTopic(0,this)">Processes</button>
+        <button class="topic-tab-btn" onclick="switchTopic(1,this)">Memory</button>
+        <button class="topic-tab-btn" onclick="switchTopic(2,this)">File Systems</button>
+        <button class="topic-tab-btn" onclick="switchTopic(3,this)">Sync</button>
+        <button class="topic-tab-btn" onclick="switchTopic(4,this)">I/O</button>
+        <button class="topic-tab-btn" onclick="switchTopic(5,this)">Virtual</button>
+      </div>
+    </div>
+    <div class="topic-panels" id="topic-panels"></div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<div id="page-courses" class="hidden">
+  <div class="page-content">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Video Courses</h1>
+        <p>Watch curated lectures and add your own video resources</p>
+      </div>
+    </div>
+
+    <!-- ADD COURSE TOGGLE -->
+    <button class="panel-toggle" onclick="toggleAddPanel()">
+      <div class="plus">+</div>
+      Add a Video Course
+    </button>
+
+    <!-- ADD COURSE FORM -->
+    <div class="add-course-panel hidden" id="add-course-panel">
+      <h3>Add New Video Course</h3>
+      <div class="form-grid-2" style="margin-bottom:14px">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Course Title</label>
+          <input id="c-title" class="form-input" type="text" placeholder="e.g. Virtual Memory Deep Dive">
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Duration</label>
+          <input id="c-duration" class="form-input" type="text" placeholder="e.g. 22 min">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <input id="c-desc" class="form-input" type="text" placeholder="Brief description of what this lesson covers">
+      </div>
+      <div class="form-group">
+        <label class="form-label">YouTube Embed URL or Video URL</label>
+        <input id="c-vid" class="form-input" type="text" placeholder="https://www.youtube.com/watch?v=... or embed URL">
+        <div class="input-hint">Paste a regular YouTube link or embed URL — both work</div>
+      </div>
+      <div class="form-grid-3">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Level</label>
+          <select id="c-level" class="form-input">
+            <option value="Beginner">Beginner</option>
+            <option value="Core" selected="">Core</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Topic Icon (emoji)</label>
+          <input id="c-icon" class="form-input" type="text" placeholder="🧠" maxlength="4">
+        </div>
+      </div>
+      <button class="btn-add" onclick="addCourse()">Add Course</button>
+    </div>
+
+    <div class="courses-grid" id="courses-grid"></div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="video-modal" class="video-modal hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Lesson</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <iframe id="modal-iframe" class="video-frame" allowfullscreen="" src="./OS Academy_files/saved_resource.html"></iframe>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="hidden">
+  <div class="page-content">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Quiz Center</h1>
+        <p>Test your knowledge or build your own question bank</p>
+      </div>
+    </div>
+    <div class="quiz-tabs">
+      <button class="quiz-tab active" onclick="switchQuizTab(&#39;take&#39;,this)">Take Quiz</button>
+      <button class="quiz-tab" onclick="switchQuizTab(&#39;manage&#39;,this)">Manage Questions</button>
+    </div>
+    <div id="quiz-take"></div>
+    <div id="quiz-manage" class="hidden">
+      <div class="question-form">
+        <h3>Add New Question</h3>
+        <div class="form-group">
+          <label class="form-label">Question</label>
+          <input id="q-text" class="form-input" type="text" placeholder="Enter your question here...">
+        </div>
+        <div class="form-row" style="margin-bottom:10px">
+          <div><label class="form-label">Option A</label><input id="q-a" class="form-input" type="text" placeholder="Option A"></div>
+          <div><label class="form-label">Option B</label><input id="q-b" class="form-input" type="text" placeholder="Option B"></div>
+          <div><label class="form-label">Option C</label><input id="q-c" class="form-input" type="text" placeholder="Option C"></div>
+          <div><label class="form-label">Option D</label><input id="q-d" class="form-input" type="text" placeholder="Option D"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correct Answer</label>
+          <select id="q-correct" class="form-input" style="max-width:200px">
+            <option value="0">Option A</option>
+            <option value="1">Option B</option>
+            <option value="2">Option C</option>
+            <option value="3">Option D</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="max-width:180px" onclick="addQuestion()">Add Question</button>
+      </div>
+      <div id="question-list" class="question-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── TOPIC DATA ───────────────────────────────────────────────────────
+const TOPICS = [
+  {icon:'🔄',title:'Process Management',difficulty:'Core',diffClass:'diff-core',
+    desc:'Processes are the fundamental unit of execution in any OS. Learn how the kernel creates, manages, and terminates processes, and how the CPU scheduler decides who runs next.',
+    tags:['PCB','Context Switch','Threads','Scheduling','Fork','IPC'],
+    subtopics:[
+      {h:'CPU Scheduling Algorithms',p:'FCFS, SJF, Round-Robin, Priority — how the OS decides which process gets the CPU next.'},
+      {h:'Process Control Block',p:'The data structure the OS uses to track every piece of information about a running process.'},
+      {h:'Context Switching',p:'Saving and restoring process state so multiple programs appear to run simultaneously.'},
+      {h:'Inter-Process Communication',p:'Pipes, message queues, shared memory — how processes safely exchange data.'},
+    ]
+  },
+  {icon:'💾',title:'Memory Management',difficulty:'Core',diffClass:'diff-core',
+    desc:'Physical RAM is limited. The OS creates the illusion of more memory using paging, segmentation, and disk-backed virtual memory — handling page faults transparently.',
+    tags:['Paging','Segmentation','Virtual Memory','TLB','Page Faults','Swap'],
+    subtopics:[
+      {h:'Paging & Page Tables',p:'Dividing memory into fixed-size pages and mapping virtual addresses to physical frames.'},
+      {h:'Translation Lookaside Buffer',p:'Hardware cache for page table entries — critical for performance of address translation.'},
+      {h:'Demand Paging',p:'Only loading pages into RAM when actually accessed, keeping the footprint small.'},
+      {h:'Memory Allocation',p:'malloc, free, and the OS algorithms (buddy, slab) behind heap allocation.'},
+    ]
+  },
+  {icon:'📁',title:'File Systems',difficulty:'Intermediate',diffClass:'diff-advanced',
+    desc:'File systems give structure to raw disk blocks. Understand how inodes, directories, and journals let you store, retrieve, and protect your data reliably across reboots.',
+    tags:['Inodes','Directories','FAT','ext4','NTFS','Journaling'],
+    subtopics:[
+      {h:'Inodes & Metadata',p:'Every file has an inode storing permissions, timestamps, and pointers to data blocks.'},
+      {h:'Directory Structure',p:'Directories are just files that map names to inodes — trees of references.'},
+      {h:'Journaling',p:'Write-ahead logging ensures consistency after a crash without a full disk scan.'},
+      {h:'FS Comparison',p:'FAT32 (simple, wide support) vs ext4 (Linux, journaled) vs NTFS (Windows, ACLs).'},
+    ]
+  },
+  {icon:'🔒',title:'Synchronization',difficulty:'Core',diffClass:'diff-core',
+    desc:'When multiple threads share data, things go wrong fast. Learn the primitives — mutexes, semaphores, monitors — and the classic problems that test your understanding.',
+    tags:['Mutex','Semaphore','Deadlock','Race Condition','Monitor','Banker'],
+    subtopics:[
+      {h:'Race Conditions',p:"What happens when two threads modify shared state without coordination — and why it's non-deterministic."},
+      {h:'Mutexes & Semaphores',p:'Low-level primitives for mutual exclusion and signalling between threads.'},
+      {h:'Deadlock Detection',p:"Banker's algorithm and resource allocation graphs for detecting and avoiding deadlock."},
+      {h:'Classic Problems',p:'Producer-Consumer, Readers-Writers, Dining Philosophers — the canonical synchronization puzzles.'},
+    ]
+  },
+  {icon:'💿',title:'I/O & Storage',difficulty:'Intermediate',diffClass:'diff-advanced',
+    desc:'Every keystroke and disk read involves the OS. Explore how device drivers abstract hardware, how DMA offloads the CPU, and how disk scheduling minimises seek time.',
+    tags:['Device Drivers','DMA','Interrupts','Disk Scheduling','Buffering','RAID'],
+    subtopics:[
+      {h:'Device Drivers',p:'Kernel modules that translate generic OS calls into hardware-specific commands.'},
+      {h:'Interrupt Handling',p:'Hardware signals the CPU asynchronously — the OS saves context and handles the event.'},
+      {h:'Direct Memory Access',p:'DMA lets devices transfer data to RAM without CPU involvement, freeing cycles.'},
+      {h:'Disk Scheduling',p:'SSTF, SCAN, C-SCAN — minimising the head movement to reduce latency.'},
+    ]
+  },
+  {icon:'🌐',title:'Virtualization',difficulty:'Advanced',diffClass:'diff-advanced',
+    desc:'Modern cloud runs on virtualisation. Understand how hypervisors share one physical machine across many VMs, and how containers achieve isolation with much less overhead.',
+    tags:['Hypervisor','Type-1','Type-2','Containers','Docker','cgroups'],
+    subtopics:[
+      {h:'Type-1 vs Type-2 Hypervisors',p:'Bare-metal (VMware ESXi, Xen) vs hosted (VirtualBox, Parallels) — trade-offs in performance.'},
+      {h:'Hardware-Assisted Virtualization',p:'Intel VT-x and AMD-V extensions that let the CPU directly support virtualisation.'},
+      {h:'Containers vs VMs',p:'Containers share the host kernel via namespaces and cgroups — lighter but less isolated.'},
+      {h:'Memory Ballooning & Overcommit',p:'Techniques for sharing RAM between VMs and reclaiming it dynamically under pressure.'},
+    ]
+  },
+];
+
+// ─── COURSES ──────────────────────────────────────────────────────────
+let COURSES = [
+  {title:"Introduction to Operating Systems",desc:"What is an OS? Kernel vs userspace, system calls, OS history.",level:"Beginner",duration:"18 min",vid:"https://www.youtube.com/embed/26QPDBe-NB8",icon:"🖥",custom:false},
+  {title:"Process Management & Scheduling",desc:"Processes, PCB, context switching, CPU scheduling algorithms.",level:"Core",duration:"24 min",vid:"https://www.youtube.com/embed/OrM7nZcxXZU",icon:"🔄",custom:false},
+  {title:"Memory Management & Paging",desc:"Virtual memory, paging, segmentation, page faults and TLB.",level:"Core",duration:"31 min",vid:"https://www.youtube.com/embed/qlH4-oHnBb8",icon:"💾",custom:false},
+  {title:"Deadlocks & Synchronization",desc:"Race conditions, mutexes, semaphores, Banker's algorithm.",level:"Core",duration:"27 min",vid:"https://www.youtube.com/embed/Jkmy2YLUbUY",icon:"🔒",custom:false},
+  {title:"File Systems Explained",desc:"Inodes, directory structure, FAT vs ext4 vs NTFS.",level:"Intermediate",duration:"22 min",vid:"https://www.youtube.com/embed/KN8YgJnShPM",icon:"📁",custom:false},
+  {title:"I/O Systems & Device Drivers",desc:"I/O hardware, device drivers, DMA, disk scheduling.",level:"Intermediate",duration:"19 min",vid:"https://www.youtube.com/embed/F18RiREDkwE",icon:"💿",custom:false},
+];
+
+const LEVEL_BADGE = {Beginner:'badge-green',Core:'badge-blue',Intermediate:'badge-amber',Advanced:'badge-purple'};
+
+function levelBadge(l){return LEVEL_BADGE[l]||'badge-blue'}
+
+// Convert various YouTube URL formats to embed URL
+function toEmbedUrl(url){
+  if(!url) return '';
+  url = url.trim();
+  if(url.includes('youtube.com/embed/')) return url;
+  const m1 = url.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if(m1) return `https://www.youtube.com/embed/${m1[1]}`;
+  return url; // fallback: pass through
+}
+
+function addCourse(){
+  const title    = document.getElementById('c-title').value.trim();
+  const desc     = document.getElementById('c-desc').value.trim();
+  const dur      = document.getElementById('c-duration').value.trim();
+  const rawVid   = document.getElementById('c-vid').value.trim();
+  const level    = document.getElementById('c-level').value;
+  const icon     = document.getElementById('c-icon').value.trim() || '🎬';
+  if(!title||!rawVid){alert('Please fill in at least the title and video URL.');return;}
+  const vid = toEmbedUrl(rawVid);
+  COURSES.push({title,desc,level,duration:dur||'—',vid,icon,custom:true});
+  ['c-title','c-desc','c-duration','c-vid','c-icon'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('c-level').value='Core';
+  renderCourses();
+  updateStats();
+  toggleAddPanel(true); // collapse panel
+}
+
+function deleteCourse(i,e){
+  e.stopPropagation();
+  if(!confirm('Remove this course?')) return;
+  COURSES.splice(i,1);
+  renderCourses();
+  updateStats();
+}
+
+function toggleAddPanel(forceClose){
+  const panel = document.getElementById('add-course-panel');
+  if(forceClose) panel.classList.add('hidden');
+  else panel.classList.toggle('hidden');
+}
+
+function renderCourses(){
+  document.getElementById('courses-grid').innerHTML = COURSES.map((c,i)=>`
+    <div class="course-card" onclick="openVideo(${i})">
+      <div class="video-thumb">
+        <div class="thumb-emoji">${c.icon}</div>
+        <div class="play-circle"></div>
+        ${c.custom?'<div class="custom-badge-wrap"><span class="custom-vid-badge">CUSTOM</span></div>':''}
+      </div>
+      <button class="delete-course-btn" onclick="deleteCourse(${i},event)" title="Remove">✕</button>
+      <div class="course-body">
+        <span class="course-badge ${levelBadge(c.level)}">${c.level}</span>
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+        <div class="course-meta"><span>▶ ${c.duration}</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function openVideo(i){
+  const c=COURSES[i];
+  document.getElementById('modal-title').textContent=c.icon+' '+c.title;
+  document.getElementById('modal-iframe').src=c.vid+(c.vid.includes('?')?'&':'?')+'autoplay=1';
+  document.getElementById('video-modal').classList.remove('hidden');
+}
+
+function closeModal(){
+  document.getElementById('modal-iframe').src='';
+  document.getElementById('video-modal').classList.add('hidden');
+}
+
+// ─── HOME TOPICS ──────────────────────────────────────────────────────
+function renderTopics(){
+  document.getElementById('topic-panels').innerHTML = TOPICS.map((t,i)=>`
+    <div class="topic-panel${i===0?' active':''}" id="tp-${i}">
+      <div class="topic-detail">
+        <div class="topic-detail-left">
+          <div class="topic-big-icon">${t.icon}</div>
+          <div class="topic-difficulty ${t.diffClass}">${t.difficulty}</div>
+          <h2>${t.title}</h2>
+          <p>${t.desc}</p>
+          <div class="topic-concepts">${t.tags.map(tag=>`<span class="concept-tag">${tag}</span>`).join('')}</div>
+        </div>
+        <div class="topic-detail-right">
+          <h3>Key Concepts</h3>
+          ${t.subtopics.map(s=>`
+            <div class="subtopic-item">
+              <div class="subtopic-dot"></div>
+              <div><h4>${s.h}</h4><p>${s.p}</p></div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function switchTopic(idx,btn){
+  document.querySelectorAll('.topic-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.topic-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tp-'+idx).classList.add('active');
+  btn.classList.add('active');
+}
+
+function updateStats(){
+  document.getElementById('stat-courses').textContent=COURSES.length;
+  document.getElementById('stat-questions').textContent=questions.length;
+}
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────
+let questions = [
+  {text:"What does CPU stand for?",opts:["Central Processing Unit","Core Processing Unit","Computer Power Unit","Central Power Utility"],correct:0},
+  {text:"Which scheduling algorithm gives the shortest job the CPU first?",opts:["FCFS","Round Robin","SJF","Priority"],correct:2},
+  {text:"What is a deadlock?",opts:["A slow process","When processes wait forever for each other","A corrupted file","RAM overflow"],correct:1},
+  {text:"What is paging in OS memory management?",opts:["Swapping the whole process","Dividing memory into fixed-size blocks","Printing pages","Segmenting files"],correct:1},
+  {text:"Which component of the OS manages hardware resources?",opts:["Shell","Compiler","Kernel","Bootloader"],correct:2},
+];
+let quizIndex=0,quizScore=0,quizAnswered=false;
+
+function switchQuizTab(tab,btn){
+  document.querySelectorAll('.quiz-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('quiz-take').classList.toggle('hidden',tab!=='take');
+  document.getElementById('quiz-manage').classList.toggle('hidden',tab!=='manage');
+  if(tab==='take'){quizIndex=0;quizScore=0;renderQuizTake();}
+  if(tab==='manage') renderManage();
+}
+
+function renderQuizTake(){
+  const el=document.getElementById('quiz-take');
+  if(!questions.length){el.innerHTML='<div class="empty-state"><div class="big">📝</div><p>No questions yet.<br>Go to <b>Manage Questions</b> to add some!</p></div>';return;}
+  if(quizIndex>=questions.length){
+    const pct=Math.round(quizScore/questions.length*100);
+    el.innerHTML=`<div class="take-quiz"><div class="quiz-result">
+      <div class="result-score">${pct}%</div>
+      <p style="font-size:18px;font-weight:700;margin:12px 0 6px">${pct>=70?'Great job! 🎉':'Keep practicing! 💪'}</p>
+      <p style="color:var(--muted2);font-size:14px">You scored ${quizScore} out of ${questions.length}</p>
+      <button class="btn-sm" onclick="quizIndex=0;quizScore=0;renderQuizTake()">↺ Retake Quiz</button>
+    </div></div>`;return;
+  }
+  const q=questions[quizIndex];
+  el.innerHTML=`<div class="take-quiz">
+    <div class="quiz-progress">
+      <div class="prog-bar"><div class="prog-fill" style="width:${(quizIndex/questions.length)*100}%"></div></div>
+      <span class="prog-text">${quizIndex+1} / ${questions.length}</span>
+    </div>
+    <div class="quiz-question">${q.text}</div>
+    <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" id="qo${i}" onclick="answerQ(${i})">${o}</button>`).join('')}</div>
+    <div id="quiz-feedback" style="font-size:13px;min-height:20px;font-weight:500"></div>
+  </div>`;
+  quizAnswered=false;
+}
+
+function answerQ(i){
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q=questions[quizIndex];
+  document.querySelectorAll('.quiz-opt').forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.correct) b.classList.add('selected-correct');
+    else if(idx===i) b.classList.add('selected-wrong');
+  });
+  if(i===q.correct) quizScore++;
+  const fb=document.getElementById('quiz-feedback');
+  fb.style.color=i===q.correct?'var(--success)':'var(--danger)';
+  fb.textContent=i===q.correct?'✓ Correct!':'✗ Wrong — correct answer highlighted.';
+  setTimeout(()=>{quizIndex++;renderQuizTake();},1600);
+}
+
+function renderManage(){
+  const list=document.getElementById('question-list');
+  if(!questions.length){list.innerHTML='<div class="empty-state"><div class="big">📋</div><p>No questions yet.<br>Add your first one above!</p></div>';return;}
+  list.innerHTML=questions.map((q,i)=>`
+    <div class="q-item">
+      <div class="q-item-header">
+        <span class="q-num">Q${i+1}</span>
+        <span class="q-text">${q.text}</span>
+        <button class="btn-del" onclick="deleteQ(${i})">Delete</button>
+      </div>
+      <div class="q-options">${q.opts.map((o,j)=>`<div class="q-opt${j===q.correct?' correct':''}">${['A','B','C','D'][j]}. ${o}</div>`).join('')}</div>
+    </div>`).join('');
+}
+
+function addQuestion(){
+  const text=document.getElementById('q-text').value.trim();
+  const opts=[document.getElementById('q-a').value.trim(),document.getElementById('q-b').value.trim(),document.getElementById('q-c').value.trim(),document.getElementById('q-d').value.trim()];
+  const correct=parseInt(document.getElementById('q-correct').value);
+  if(!text||opts.some(o=>!o)){alert('Please fill in the question and all 4 options.');return;}
+  questions.push({text,opts,correct});
+  ['q-text','q-a','q-b','q-c','q-d'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('q-correct').value='0';
+  renderManage();
+  updateStats();
+}
+
+function deleteQ(i){questions.splice(i,1);if(quizIndex>=questions.length)quizIndex=0;renderManage();updateStats();}
+
+// ─── AUTH ─────────────────────────────────────────────────────────────
+let users=[{name:"Demo",email:"demo@os.edu",password:"demo123"}];
+let currentUser=null;
+
+function showAuthPage(p){
+  document.getElementById('page-login').classList.toggle('hidden',p!=='login');
+  document.getElementById('page-register').classList.toggle('hidden',p!=='register');
+}
+
+function login(){
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-password').value;
+  const user=users.find(u=>u.email===email&&u.password===pass);
+  const err=document.getElementById('login-error');
+  if(!user){err.textContent='Invalid email or password.';err.classList.remove('hidden');return;}
+  err.classList.add('hidden');currentUser=user;enterApp();
+}
+
+function register(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pass=document.getElementById('reg-password').value;
+  const err=document.getElementById('reg-error');
+  const suc=document.getElementById('reg-success');
+  if(!name||!email||!pass){err.textContent='Please fill in all fields.';err.classList.remove('hidden');suc.classList.add('hidden');return;}
+  if(pass.length<6){err.textContent='Password must be at least 6 characters.';err.classList.remove('hidden');suc.classList.add('hidden');return;}
+  if(users.find(u=>u.email===email)){err.textContent='Email already registered.';err.classList.remove('hidden');suc.classList.add('hidden');return;}
+  users.push({name,email,password:pass});
+  err.classList.add('hidden');suc.textContent='Account created! Redirecting...';suc.classList.remove('hidden');
+  setTimeout(()=>{currentUser={name,email,password:pass};enterApp();},1200);
+}
+
+function enterApp(){
+  document.getElementById('page-login').classList.add('hidden');
+  document.getElementById('page-register').classList.add('hidden');
+  document.getElementById('navbar').classList.remove('hidden');
+  document.getElementById('user-name-display').textContent=currentUser.name;
+  document.getElementById('user-avatar').textContent=currentUser.name[0].toUpperCase();
+  renderTopics();
+  renderCourses();
+  renderQuizTake();
+  updateStats();
+  showPage('home',document.querySelectorAll('.nav-link')[0]);
+}
+
+function logout(){
+  currentUser=null;
+  document.getElementById('navbar').classList.add('hidden');
+  ['home','courses','quiz'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+  document.getElementById('page-login').classList.remove('hidden');
+}
+
+function showPage(name,btn){
+  ['home','courses','quiz'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+name).classList.remove('hidden');
+  if(btn) btn.classList.add('active');
+}
+
+// close modal on backdrop click
+document.getElementById('video-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+
+
+</body></html>
